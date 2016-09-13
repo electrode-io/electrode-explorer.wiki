@@ -1,6 +1,6 @@
 The idea is to bundle each component with `demo/demo.jsx` as the entry point, which will export the demo component, allowing the explorer to "require" it.
 
-Initially these bundles were put under `client`, and the app would `require("component-name/bundle.min.js")` to get the demo component. However, a couple of big downsides with this approach are (1) as the number of components gets bigger, `gulp build` takes longer and would eventually run out of memory, and (2) every component update requires a new `gulp build` and a server restart.
+Initially these bundles were put under `client`, and the app would `require("component-name/bundle.min.js")` to get the demo component. However, a couple of big downsides with this approach are (1) as the number of components gets bigger, `gulp build` takes longer and would eventually run out of memory, and (2) every component update requires a new `gulp build` and a server restart - not an ideal dynamic update.
 
 Hence we need to move these bundles to server side, and let client [load](https://github.com/electrode-io/electrode-explorer/blob/master/client/components/component.jsx#L86) them. However, this way the client cannot "require" the bundles to get what they export. Therefore we have a post processing [script](https://github.com/electrode-io/electrode-explorer/blob/master/client/components/component.jsx#L86) which saves the exports to the global window object that the client can access.
 
