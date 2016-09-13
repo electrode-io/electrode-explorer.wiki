@@ -8,6 +8,6 @@ Now that all the bundles are on server side, there's no rebuild or restart neede
 
 A few things to notice:
 
-* when bundling, remember to [exclude react](https://github.com/electrode-io/electrode-explorer/blob/master/component-webpack.config.js#L6), since both our app and our components are react, including it in the bundles causes duplicate react error.
+* when bundling, remember to [exclude react and react-dom](https://github.com/electrode-io/electrode-explorer/blob/master/component-webpack.config.js#L6), since both our app and our components are react, including it in the bundles causes duplicate react error.
 * since the app downloads components from npm, it's important not to npmignore demo folder.
 * the explorer works best with components using our [archetype](https://github.com/NicholasDunham/electrode-archetype-react-component).
