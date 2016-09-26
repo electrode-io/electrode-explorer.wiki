@@ -1,4 +1,4 @@
-Definition of `Electrode components`: Components using our [archetype].
+Definition of `Electrode components` : Components using our [archetype].
 
 While the explorer works great with electrode components, you can modify the scripts to make it work with any other component.
 
